@@ -1,7 +1,58 @@
 {
-  "album": "ALBUM REVEAL",
-  "artist": "Lynk1d",
-  "stage": "Contagem Regressiva",
-  "coverUrl": "https://i.imgur.com/2pxia4O.jpeg",
-  "targetDate": "2026-12-20T23:59:59-03:00"
+"artist": "LYNK1D",
+"album": "SINGULAR",
+"stage": "Finalização & Masterização",
+"progress": 25,
+"coverUrl": "",
+"previewDurationSeconds": 5.0,
+"tracks": [
+{
+"number": "01",
+"title": "Faixa 01 — Intro",
+"previewUrl": "",
+"startAt": 0
+},
+{
+"number": "02",
+"title": "Faixa 02 — Singular",
+"previewUrl": "",
+"startAt": 0
+},
+{
+"number": "03",
+"title": "Faixa 03 — Pulso",
+"previewUrl": "",
+"startAt": 0
+},
+{
+"number": "04",
+"title": "Faixa 04 — Horizonte",
+"previewUrl": "",
+"startAt": 0
+},
+{
+"number": "05",
+"title": "Faixa 05 — Néon",
+"previewUrl": "",
+"startAt": 0
+},
+{
+"number": "06",
+"title": "Faixa 06 — Eco",
+"previewUrl": "",
+"startAt": 0
+},
+{
+"number": "07",
+"title": "Faixa 07 — Deriva",
+"previewUrl": "",
+"startAt": 0
+},
+{
+"number": "08",
+"title": "Faixa 08 — Clímax",
+"previewUrl": "",
+"startAt": 0
+}
+]
 }
