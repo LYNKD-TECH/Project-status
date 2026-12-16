@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Progresso do Álbum</title>
-  <link rel="icon" type="image/png" href="https://i.imgur.com/VQto3cX.jpeg" />
+  <title>Contagem Regressiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071329'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-deep: #040914;
-      --card-bg: rgba(11, 22, 44, 0.72);
+      --card-bg: rgba(11, 22, 44, 0.74);
       --border-glow: rgba(56, 189, 248, 0.25);
       --accent-cyan: #38bdf8;
       --accent-blue: #2563eb;
@@ -20,7 +23,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     html, body {
@@ -36,9 +39,9 @@
 
     .ambient-glow {
       position: absolute;
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, transparent 70%);
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.24) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -49,8 +52,8 @@
       display: flex;
       align-items: center;
       gap: 2.25rem;
-      width: min(820px, 92vw);
-      padding: 2rem;
+      width: min(860px, 94vw);
+      padding: 2rem 2.25rem;
       background: var(--card-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -59,7 +62,6 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Capa do Álbum (1:1) */
     .cover-wrapper {
       position: relative;
       width: 210px;
@@ -68,7 +70,7 @@
       border-radius: 16px;
       overflow: hidden;
       background: linear-gradient(145deg, #071329, #0f274d);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -83,8 +85,8 @@
     }
 
     .vinyl-placeholder {
-      width: 130px;
-      height: 130px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
       background: repeating-radial-gradient(
         circle at center,
@@ -113,24 +115,28 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Lado Direito: Informações e Progresso */
     .info-section {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 1.25rem;
+      gap: 1.15rem;
       min-width: 0;
     }
 
-    .meta {
+    .top-row {
       display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .meta {
+      min-width: 0;
     }
 
     .album-title {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       white-space: nowrap;
@@ -139,20 +145,14 @@
     }
 
     .artist-name {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       opacity: 0.85;
-    }
-
-    .progress-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
+      margin-top: 0.15rem;
     }
 
     .stage-badge {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent-cyan);
@@ -160,26 +160,53 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 0.3rem 0.75rem;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .percentage {
-      font-size: 2.75rem;
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .time-box {
+      background: rgba(4, 12, 28, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+    }
+
+    .time-value {
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      background: linear-gradient(90deg, #ffffff, var(--accent-cyan));
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #ffffff 10%, var(--accent-cyan) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      line-height: 1;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      opacity: 0.8;
+      margin-top: 0.35rem;
     }
 
     .bar-track {
       width: 100%;
-      height: 14px;
+      height: 8px;
       background: rgba(4, 12, 28, 0.85);
       border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.18);
       overflow: hidden;
-      padding: 2px;
     }
 
     .bar-fill {
@@ -187,25 +214,27 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
-      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+      transition: width 0.5s ease;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .card {
         flex-direction: column;
         text-align: center;
-        padding: 1.5rem;
-        gap: 1.25rem;
+        padding: 1.4rem;
+        gap: 1.15rem;
       }
       .cover-wrapper {
-        width: 150px;
-        height: 150px;
+        width: 140px;
+        height: 140px;
       }
-      .progress-header {
+      .top-row {
         flex-direction: column;
-        align-items: center;
         gap: 0.5rem;
+      }
+      .countdown-grid {
+        gap: 0.45rem;
       }
     }
   </style>
@@ -220,14 +249,31 @@
     </div>
 
     <section class="info-section">
-      <div class="meta">
-        <h1 class="album-title" id="albumTitle">Carregando...</h1>
-        <p class="artist-name" id="artistName"></p>
+      <div class="top-row">
+        <div class="meta">
+          <h1 class="album-title" id="albumTitle">Carregando...</h1>
+          <p class="artist-name" id="artistName"></p>
+        </div>
+        <span class="stage-badge" id="stageBadge">Em breve</span>
       </div>
 
-      <div class="progress-header">
-        <span class="stage-badge" id="stageBadge">Em produção</span>
-        <span class="percentage" id="percentText">0%</span>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-value" id="days">00</div>
+          <div class="time-label">Dias</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="hours">00</div>
+          <div class="time-label">Horas</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="minutes">00</div>
+          <div class="time-label">Min</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="seconds">00</div>
+          <div class="time-label">Seg</div>
+        </div>
       </div>
 
       <div class="bar-track">
@@ -237,38 +283,87 @@
   </main>
 
   <script>
-    async function loadAlbumProgress() {
-      try {
-        // O parâmetro ?t= evita que o navegador mostre uma versão antiga em cache
-        const response = await fetch(`status.json?t=${Date.now()}`);
-        if (!response.ok) throw new Error("Erro ao ler status.json");
+    let targetTimestamp = null;
+    let startTimestamp = Date.now();
+    let timerInterval = null;
 
-        const data = await response.json();
-        const pct = Math.max(0, Math.min(100, Number(data.progress) || 0));
+    function pad(num) {
+      return String(Math.max(0, num)).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      if (!targetTimestamp) return;
+
+      const now = Date.now();
+      const diff = targetTimestamp - now;
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("barFill").style.width = "100%";
+        document.getElementById("stageBadge").textContent = "Concluído";
+        clearInterval(timerInterval);
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const d = Math.floor(totalSeconds / 86400);
+      const h = Math.floor((totalSeconds % 86400) / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+
+      document.getElementById("days").textContent = pad(d);
+      document.getElementById("hours").textContent = pad(h);
+      document.getElementById("minutes").textContent = pad(m);
+      document.getElementById("seconds").textContent = pad(s);
+
+      const totalSpan = Math.max(1, targetTimestamp - startTimestamp);
+      const elapsed = Math.min(totalSpan, Math.max(0, now - startTimestamp));
+      const pct = (elapsed / totalSpan) * 100;
+      document.getElementById("barFill").style.width = `${pct.toFixed(1)}%`;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`status.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Falha ao carregar status.json");
+        const data = await res.json();
 
         document.getElementById("albumTitle").textContent = data.album || "Sem Título";
         document.getElementById("artistName").textContent = data.artist || "";
-        document.getElementById("stageBadge").textContent = data.stage || "Produção";
-        document.getElementById("percentText").textContent = `${pct}%`;
-        document.getElementById("barFill").style.width = `${pct}%`;
+        document.getElementById("stageBadge").textContent = data.stage || "Contagem";
 
         const coverImg = document.getElementById("albumCover");
         const vinyl = document.getElementById("vinylFallback");
 
         if (data.coverUrl && data.coverUrl.trim() !== "") {
-          coverImg.src = data.coverUrl;
+          coverImg.src = data.coverUrl.trim();
           coverImg.onload = () => {
             coverImg.style.display = "block";
             vinyl.style.display = "none";
           };
+        } else {
+          coverImg.style.display = "none";
+          vinyl.style.display = "flex";
+        }
+
+        const parsedTarget = Date.parse(data.targetDate);
+        if (!Number.isNaN(parsedTarget)) {
+          targetTimestamp = parsedTarget;
+          startTimestamp = Date.now();
+          updateCountdown();
+          clearInterval(timerInterval);
+          timerInterval = setInterval(updateCountdown, 1000);
         }
       } catch (err) {
         console.error(err);
-        document.getElementById("albumTitle").textContent = "Erro ao carregar dados";
+        document.getElementById("albumTitle").textContent = "Erro ao carregar status.json";
       }
     }
 
-    loadAlbumProgress();
+    init();
   </script>
 </body>
 </html>
