@@ -3,367 +3,795 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contagem Regressiva</title>
+  <title>LYNK1D — SINGULAR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="https://i.imgur.com/e17jsuW.jpeg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071329'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%2338bdf8'/%3E%3C/svg%3E" />
+
+  <script>
+    // Configura as fontes personalizadas Inter e Orbitron no Tailwind
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
     :root {
       --bg-deep: #040914;
-      --card-bg: rgba(11, 22, 44, 0.74);
-      --border-glow: rgba(56, 189, 248, 0.25);
-      --accent-cyan: #38bdf8;
-      --accent-blue: #2563eb;
-      --text-main: #f0f9ff;
-      --text-muted: #7dd3fc;
+      --bg-navy: #071329;
+      --bg-cobalt: #0c1e3e;
+      --glass-surface: rgba(7, 19, 41, 0.72);
+      --glass-border: rgba(56, 189, 248, 0.26);
+      --cyan: #38bdf8;
+      --blue: #2563eb;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     html, body {
-      height: 100vh;
+      margin: 0;
+      padding: 0;
       width: 100vw;
+      height: 100vh;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, #0c1e3e 0%, var(--bg-deep) 70%);
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.25) 0%, transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.18) 0%, transparent 52%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-navy) 55%, var(--bg-cobalt) 100%);
+      color: #f0f9ff;
+      font-family: 'Inter', sans-serif;
     }
 
-    .ambient-glow {
-      position: absolute;
-      width: 540px;
-      height: 540px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.24) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
+    .glass-shell {
+      background: var(--glass-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.74),
+        0 0 42px rgba(37, 99, 235, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    .card {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 2.25rem;
-      width: min(860px, 94vw);
-      padding: 2rem 2.25rem;
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glow);
-      border-radius: 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    .brand-lynk1d {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(180deg, #ffffff 15%, #bae6fd 60%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.4));
     }
 
-    .cover-wrapper {
-      position: relative;
-      width: 210px;
-      height: 210px;
-      flex-shrink: 0;
-      border-radius: 16px;
-      overflow: hidden;
-      background: linear-gradient(145deg, #071329, #0f274d);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    .album-singular-title {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.45));
     }
 
-    .cover-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
+    /* Animacao de entrada da capa na etapa REVEAL */
+    @keyframes coverRevealAppear {
+      0% {
+        opacity: 0;
+        transform: scale(0.84);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
-    .vinyl-placeholder {
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      background: repeating-radial-gradient(
-        circle at center,
-        #071122 0px,
-        #071122 4px,
-        #0d2142 5px,
-        #071122 6px
-      );
-      border: 2px solid rgba(56, 189, 248, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: spin 14s linear infinite;
+    .animate-cover-appear {
+      animation: coverRevealAppear 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .vinyl-placeholder::after {
-      content: "";
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--accent-cyan) 0%, var(--accent-blue) 70%);
-      box-shadow: 0 0 15px var(--accent-cyan);
+    /* Animacao do titulo SINGULAR saindo de tras da borda direita da capa */
+    @keyframes slideOutRightBehindCover {
+      0% {
+        opacity: 0;
+        transform: translateX(-105%);
+        filter: blur(6px);
+      }
+      35% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0%);
+        filter: blur(0px);
+      }
     }
 
-    @keyframes spin {
+    .animate-slide-right-emerge {
+      animation: slideOutRightBehindCover 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    }
+
+    @keyframes spinSlow {
       to { transform: rotate(360deg); }
     }
 
-    .info-section {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.15rem;
-      min-width: 0;
+    .vinyl-disc {
+      background: repeating-radial-gradient(
+        circle at center,
+        #040914 0px,
+        #040914 4px,
+        #0c1e3e 5px,
+        #040914 6px
+      );
+      animation: spinSlow 15s linear infinite;
     }
 
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+    .progress-glow {
+      background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 55%, #38bdf8 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .meta {
-      min-width: 0;
+    .reveal-btn {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.38), rgba(56, 189, 248, 0.26));
+      border: 1px solid rgba(56, 189, 248, 0.68);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
-    .album-title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
+    .reveal-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.58), rgba(56, 189, 248, 0.42));
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    .reveal-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Transicao suave do cartao separado das 8 previas */
+    .preview-drawer-panel {
+      max-width: 0px;
+      opacity: 0;
+      margin-left: 0px;
       overflow: hidden;
-      text-overflow: ellipsis;
+      pointer-events: none;
+      transition:
+        max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease,
+        margin-left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .artist-name {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      opacity: 0.85;
-      margin-top: 0.15rem;
+    .preview-drawer-panel.is-open {
+      max-width: 460px;
+      opacity: 1;
+      margin-left: 1rem;
+      pointer-events: auto;
     }
 
-    .stage-badge {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.3rem 0.75rem;
+    .vertical-tracks-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .vertical-tracks-scroll::-webkit-scrollbar-track {
+      background: rgba(4, 9, 20, 0.65);
       border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-    }
-
-    .time-box {
-      background: rgba(4, 12, 28, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      border-radius: 14px;
-      padding: 0.75rem 0.5rem;
-      text-align: center;
-    }
-
-    .time-value {
-      font-family: "Orbitron", sans-serif;
-      font-size: clamp(1.4rem, 3vw, 2.2rem);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-      background: linear-gradient(180deg, #ffffff 10%, var(--accent-cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
-      line-height: 1.1;
-    }
-
-    .time-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      opacity: 0.8;
-      margin-top: 0.35rem;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 8px;
-      background: rgba(4, 12, 28, 0.85);
+    .vertical-tracks-scroll::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.45);
       border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      overflow: hidden;
     }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
-      transition: width 0.5s ease;
-    }
-
-    @media (max-width: 680px) {
-      .card {
-        flex-direction: column;
-        text-align: center;
-        padding: 1.4rem;
-        gap: 1.15rem;
-      }
-      .cover-wrapper {
-        width: 140px;
-        height: 140px;
-      }
-      .top-row {
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-      .countdown-grid {
-        gap: 0.45rem;
-      }
+    .vertical-tracks-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.75);
     }
   </style>
 </head>
-<body>
-  <div class="ambient-glow"></div>
+<body class="flex items-center justify-center p-3 sm:p-6 relative select-none">
 
-  <main class="card">
-    <div class="cover-wrapper">
-      <div class="vinyl-placeholder" id="vinylFallback"></div>
-      <img id="albumCover" alt="Capa do Álbum" />
-    </div>
+  <!-- Fundo de particulas ciano -->
+  <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-65"></canvas>
 
-    <section class="info-section">
-      <div class="top-row">
-        <div class="meta">
-          <h1 class="album-title" id="albumTitle">Carregando...</h1>
-          <p class="artist-name" id="artistName"></p>
-        </div>
-        <span class="stage-badge" id="stageBadge">Em breve</span>
+  <!-- Container centralizado -->
+  <div class="relative z-10 w-full max-w-[1320px] mx-auto flex flex-col items-center justify-center">
+
+    <!-- =====================================================================
+         ETAPA 1: BOTAO REVEAL + CAPA + SINGULAR SAINDO PELA DIREITA
+    ===================================================================== -->
+    <section id="stage-reveal" class="w-full flex flex-col items-center justify-center">
+
+      <div id="reveal-prompt" class="flex flex-col items-center justify-center gap-4">
+        <button
+          type="button"
+          id="btn-reveal"
+          class="reveal-btn px-11 py-4 rounded-2xl font-display text-lg sm:text-2xl font-extrabold tracking-[0.3em] text-white cursor-pointer"
+        >
+          REVEAL
+        </button>
       </div>
 
-      <div class="countdown-grid">
-        <div class="time-box">
-          <div class="time-value" id="days">00</div>
-          <div class="time-label">Dias</div>
-        </div>
-        <div class="time-box">
-          <div class="time-value" id="hours">00</div>
-          <div class="time-label">Horas</div>
-        </div>
-        <div class="time-box">
-          <div class="time-value" id="minutes">00</div>
-          <div class="time-label">Min</div>
-        </div>
-        <div class="time-box">
-          <div class="time-value" id="seconds">00</div>
-          <div class="time-label">Seg</div>
-        </div>
-      </div>
+      <div id="reveal-animation-box" class="hidden items-center justify-center">
+        <div class="relative flex items-center">
+          <!-- Capa quadrada a frente para o titulo emergir de tras da borda direita -->
+          <div
+            id="reveal-cover-frame"
+            class="relative z-20 w-44 h-44 sm:w-56 sm:h-56 rounded-2xl overflow-hidden border border-sky-400/55 bg-gradient-to-br from-[#071329] to-[#0c1e3e] shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_32px_rgba(56,189,248,0.3)] flex items-center justify-center shrink-0"
+          >
+            <img id="reveal-cover-img" src="" alt="Capa Singular" class="hidden w-full h-full object-cover" />
+            <div id="reveal-vinyl-fallback" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full vinyl-disc border border-sky-400/45 flex items-center justify-center">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 shadow-[0_0_16px_#38bdf8]"></div>
+            </div>
+          </div>
 
-      <div class="bar-track">
-        <div class="bar-fill" id="barFill"></div>
+          <!-- Trilho mascarado para deslizar SINGULAR para a direita -->
+          <div class="relative z-10 overflow-hidden pl-4 sm:pl-6 py-4">
+            <div id="reveal-singular-slide" class="flex flex-col">
+              <span
+                id="reveal-singular-word"
+                class="album-singular-title font-display text-3xl sm:text-5xl md:text-6xl font-black tracking-[0.2em] uppercase whitespace-nowrap"
+              >
+                SINGULAR
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
+
+    <!-- =====================================================================
+         ETAPA 2: LYNK1D NO TOPO ESQUERDO + RETANGULO DE PROGRESSO + PREVIA
+    ===================================================================== -->
+    <section id="stage-hub" class="hidden w-full flex-col items-center justify-center">
+
+      <div class="w-full max-w-full flex flex-col items-start justify-center">
+
+        <!-- Titulo LYNK1D alinhado a esquerda acima do retangulo principal -->
+        <header class="mb-3 sm:mb-4 pl-0.5 text-left">
+          <h1 id="hub-artist-header" class="brand-lynk1d text-3xl sm:text-4xl md:text-5xl font-black tracking-[0.22em] uppercase leading-none">
+            LYNK1D
+          </h1>
+        </header>
+
+        <!-- Linha com o retangulo principal e o cartao separado das 8 previas -->
+        <div class="w-full flex flex-col lg:flex-row items-stretch justify-start">
+
+          <!-- CARTAO 1: RETANGULO DE PROGRESSO + ABA CLICAVEL '>' -->
+          <main class="glass-shell rounded-3xl overflow-hidden flex-1 max-w-[680px] min-w-0 flex flex-row items-stretch justify-between transition-all duration-500">
+
+            <div class="flex-1 min-w-0 p-4 sm:p-5 flex items-center gap-4 sm:gap-5">
+              <!-- Capa / Vinil a esquerda -->
+              <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-sky-400/45 bg-gradient-to-br from-[#071329] to-[#0c1e3e] shadow-[0_12px_30px_rgba(0,0,0,0.75)] flex items-center justify-center shrink-0">
+                <img id="hub-cover-img" src="" alt="Capa SINGULAR" class="hidden w-full h-full object-cover" />
+                <div id="hub-vinyl-fallback" class="w-16 h-16 sm:w-24 sm:h-24 rounded-full vinyl-disc border border-sky-400/40 flex items-center justify-center">
+                  <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 shadow-[0_0_12px_#38bdf8]"></div>
+                </div>
+              </div>
+
+              <!-- Coluna central: SINGULAR + Porcentagem a direita + Barra -->
+              <div class="flex-1 min-w-0 flex flex-col justify-center">
+                <h2 id="hub-album-title" class="album-singular-title text-2xl sm:text-3xl md:text-4xl font-black tracking-[0.14em] uppercase leading-none truncate">
+                  SINGULAR
+                </h2>
+
+                <div class="flex items-end justify-between gap-2 mt-3 mb-1.5">
+                  <span id="hub-stage-label" class="text-[11px] sm:text-xs font-medium text-sky-300/75 truncate">
+                    Finalizacao &amp; Masterizacao
+                  </span>
+                  <span id="hub-progress-pct" class="font-display text-lg sm:text-2xl font-extrabold text-cyan-300 leading-none shrink-0">
+                    25%
+                  </span>
+                </div>
+
+                <div class="w-full h-3 rounded-full bg-[#040914] border border-sky-400/30 overflow-hidden p-0.5">
+                  <div id="hub-progress-bar" class="progress-glow h-full rounded-full" style="width: 25%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Faixa vertical clicavel com '>' separada por linha divisoria -->
+            <button
+              type="button"
+              id="btn-toggle-previews"
+              aria-label="Abrir ou fechar previas das musicas"
+              title="Ouvir previas de 5 segundos"
+              class="w-12 sm:w-14 border-l border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/25 active:bg-sky-500/35 text-cyan-300 hover:text-white flex flex-col items-center justify-center gap-1 transition-colors shrink-0 cursor-pointer group"
+            >
+              <svg
+                id="arrow-icon"
+                class="w-6 h-6 transition-transform duration-300 group-hover:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+          </main>
+
+          <!-- CARTAO 2: LISTA VERTICAL DE 8 PREVIAS DE 5 SEGUNDOS -->
+          <aside id="preview-drawer-panel" class="preview-drawer-panel flex items-stretch shrink-0 mt-3 lg:mt-0">
+            <div class="glass-shell rounded-3xl p-3.5 sm:p-4 w-full sm:w-[360px] lg:w-[380px] max-h-[260px] sm:max-h-[290px] flex flex-col justify-between gap-2.5">
+
+              <div class="flex items-center justify-between gap-2 px-1 shrink-0">
+                <span class="font-display text-[10px] tracking-[0.18em] uppercase text-cyan-300 font-bold">
+                  PREVIAS (5S)
+                </span>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <span id="preview-timer-readout" class="font-display text-[11px] font-bold text-cyan-300 tabular-nums">
+                    0.0s / 5.0s
+                  </span>
+                  <button
+                    type="button"
+                    id="btn-stop-preview"
+                    class="px-2 py-0.5 rounded-md text-[10px] font-semibold text-sky-200 bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 transition-colors cursor-pointer"
+                  >
+                    Parar
+                  </button>
+                </div>
+              </div>
+
+              <div id="tracks-vertical-list" class="vertical-tracks-scroll flex-1 min-h-0 flex flex-col gap-1.5 overflow-y-auto pr-1">
+                <!-- Preenchido dinamicamente com as 8 faixas -->
+              </div>
+
+              <div class="w-full h-1 rounded-full bg-[#040914] overflow-hidden border border-sky-400/20 shrink-0">
+                <div id="preview-timer-bar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-300 transition-all duration-75" style="width: 0%;"></div>
+              </div>
+
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Elemento de audio para URLs configuradas no status.json -->
+  <audio id="preview-audio-el" preload="none"></audio>
 
   <script>
-    let targetTimestamp = null;
-    let startTimestamp = Date.now();
-    let timerInterval = null;
+    /**
+     * Dados padrao usados caso o arquivo status.json nao seja encontrado
+     * ou esteja sendo aberto diretamente via file://.
+     */
+    const DEFAULT_STATUS = {
+      artist: "LYNK1D",
+      album: "SINGULAR",
+      stage: "Finalizacao & Masterizacao",
+      progress: 25,
+      coverUrl: "",
+      previewDurationSeconds: 5.0,
+      tracks: [
+        { number: "01", title: "Faixa 01 — Intro", previewUrl: "", audioUrl: "", startAt: 0 },
+        { number: "02", title: "Faixa 02 — Singular", previewUrl: "", audioUrl: "", startAt: 0 },
+        { number: "03", title: "Faixa 03 — Pulso", previewUrl: "", audioUrl: "", startAt: 0 },
+        { number: "04", title: "Faixa 04 — Horizonte", previewUrl: "", audioUrl: "", startAt: 0 },
+        { number: "05", title: "Faixa 05 — Neon", previewUrl: "", audioUrl: "", startAt: 0 },
+        { number: "06", title: "Faixa 06 — Eco", previewUrl: "", audioUrl: "", startAt: 0 },
+        { number: "07", title: "Faixa 07 — Deriva", previewUrl: "", audioUrl: "", startAt: 0 },
+        { number: "08", title: "Faixa 08 — Climax", previewUrl: "", audioUrl: "", startAt: 0 }
+      ]
+    };
 
-    function pad(num) {
-      return String(Math.max(0, num)).padStart(2, "0");
-    }
+    document.addEventListener("DOMContentLoaded", () => {
+      let state = {
+        ...DEFAULT_STATUS,
+        tracks: DEFAULT_STATUS.tracks.map((t) => ({ ...t })),
+        selectedTrackIndex: 0,
+        isPlayingPreview: false,
+        isDrawerOpen: false
+      };
 
-    function updateCountdown() {
-      if (!targetTimestamp) return;
+      let revealTimeoutId = null;
+      let previewRafId = null;
+      let previewStartTime = 0;
 
-      const now = Date.now();
-      const diff = targetTimestamp - now;
+      // Sintetizador Web Audio usado como fallback quando nao ha link de audio na faixa
+      let audioCtx = null;
+      let synthMasterGain = null;
+      let synthOsc1 = null;
+      let synthOsc2 = null;
 
-      if (diff <= 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
-        document.getElementById("barFill").style.width = "100%";
-        document.getElementById("stageBadge").textContent = "Concluído";
-        clearInterval(timerInterval);
-        return;
+      const stageReveal = document.getElementById("stage-reveal");
+      const revealPrompt = document.getElementById("reveal-prompt");
+      const revealAnimBox = document.getElementById("reveal-animation-box");
+      const revealCoverFrame = document.getElementById("reveal-cover-frame");
+      const revealCoverImg = document.getElementById("reveal-cover-img");
+      const revealVinylFallback = document.getElementById("reveal-vinyl-fallback");
+      const revealSingularSlide = document.getElementById("reveal-singular-slide");
+      const revealSingularWord = document.getElementById("reveal-singular-word");
+      const btnReveal = document.getElementById("btn-reveal");
+
+      const stageHub = document.getElementById("stage-hub");
+      const hubArtistHeader = document.getElementById("hub-artist-header");
+      const hubCoverImg = document.getElementById("hub-cover-img");
+      const hubVinylFallback = document.getElementById("hub-vinyl-fallback");
+      const hubAlbumTitle = document.getElementById("hub-album-title");
+      const hubStageLabel = document.getElementById("hub-stage-label");
+      const hubProgressPct = document.getElementById("hub-progress-pct");
+      const hubProgressBar = document.getElementById("hub-progress-bar");
+
+      const btnTogglePreviews = document.getElementById("btn-toggle-previews");
+      const arrowIcon = document.getElementById("arrow-icon");
+      const previewDrawerPanel = document.getElementById("preview-drawer-panel");
+      const tracksVerticalList = document.getElementById("tracks-vertical-list");
+      const previewTimerReadout = document.getElementById("preview-timer-readout");
+      const previewTimerBar = document.getElementById("preview-timer-bar");
+      const btnStopPreview = document.getElementById("btn-stop-preview");
+      const audioEl = document.getElementById("preview-audio-el");
+
+      // Aplica a imagem de capa se valida ou mantem o vinil animado
+      function applyCoverArt() {
+        const url = (state.coverUrl || "").trim();
+        if (!url) {
+          revealCoverImg.classList.add("hidden");
+          revealVinylFallback.classList.remove("hidden");
+          hubCoverImg.classList.add("hidden");
+          hubVinylFallback.classList.remove("hidden");
+          return;
+        }
+
+        const imgLoader = new Image();
+        imgLoader.onload = () => {
+          revealCoverImg.src = url;
+          revealCoverImg.classList.remove("hidden");
+          revealVinylFallback.classList.add("hidden");
+
+          hubCoverImg.src = url;
+          hubCoverImg.classList.remove("hidden");
+          hubVinylFallback.classList.add("hidden");
+        };
+        imgLoader.onerror = () => {
+          revealCoverImg.classList.add("hidden");
+          revealVinylFallback.classList.remove("hidden");
+          hubCoverImg.classList.add("hidden");
+          hubVinylFallback.classList.remove("hidden");
+        };
+        imgLoader.src = url;
       }
 
-      const totalSeconds = Math.floor(diff / 1000);
-      const d = Math.floor(totalSeconds / 86400);
-      const h = Math.floor((totalSeconds % 86400) / 3600);
-      const m = Math.floor((totalSeconds % 3600) / 60);
-      const s = totalSeconds % 60;
+      // Sincroniza textos, progresso e lista de faixas na tela
+      function renderUI() {
+        const pct = Math.max(0, Math.min(100, Number(state.progress) || 0));
 
-      document.getElementById("days").textContent = pad(d);
-      document.getElementById("hours").textContent = pad(h);
-      document.getElementById("minutes").textContent = pad(m);
-      document.getElementById("seconds").textContent = pad(s);
+        hubArtistHeader.textContent = state.artist || "LYNK1D";
+        hubAlbumTitle.textContent = state.album || "SINGULAR";
+        revealSingularWord.textContent = state.album || "SINGULAR";
+        hubStageLabel.textContent = state.stage || "Em Producao";
+        hubProgressPct.textContent = `${pct}%`;
+        hubProgressBar.style.width = `${pct}%`;
 
-      const totalSpan = Math.max(1, targetTimestamp - startTimestamp);
-      const elapsed = Math.min(totalSpan, Math.max(0, now - startTimestamp));
-      const pct = (elapsed / totalSpan) * 100;
-      document.getElementById("barFill").style.width = `${pct.toFixed(1)}%`;
-    }
+        applyCoverArt();
+        renderVerticalTracks();
+      }
 
-    async function init() {
-      try {
-        const res = await fetch(`status.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("Falha ao carregar status.json");
-        const data = await res.json();
+      // Renderiza as 8 faixas em lista vertical dentro do painel lateral
+      function renderVerticalTracks() {
+        tracksVerticalList.innerHTML = "";
 
-        document.getElementById("albumTitle").textContent = data.album || "Sem Título";
-        document.getElementById("artistName").textContent = data.artist || "";
-        document.getElementById("stageBadge").textContent = data.stage || "Contagem";
+        state.tracks.slice(0, 8).forEach((track, idx) => {
+          const isSelected = idx === state.selectedTrackIndex;
+          const isPlayingThis = isSelected && state.isPlayingPreview;
 
-        const coverImg = document.getElementById("albumCover");
-        const vinyl = document.getElementById("vinylFallback");
+          const row = document.createElement("button");
+          row.type = "button";
+          row.title = track.title;
+          row.className = isPlayingThis
+            ? "w-full px-3 py-1.5 rounded-xl flex items-center justify-between gap-2.5 text-left bg-cyan-400 text-slate-950 shadow-[0_0_16px_rgba(56,189,248,0.6)] transition-all shrink-0 cursor-pointer"
+            : isSelected
+            ? "w-full px-3 py-1.5 rounded-xl flex items-center justify-between gap-2.5 text-left bg-sky-500/25 text-white border border-sky-400/55 transition-all shrink-0 cursor-pointer"
+            : "w-full px-3 py-1.5 rounded-xl flex items-center justify-between gap-2.5 text-left bg-[#040914]/75 text-sky-100/85 hover:text-white hover:bg-sky-950/60 hover:border-sky-400/40 border border-sky-400/15 transition-all shrink-0 cursor-pointer";
 
-        if (data.coverUrl && data.coverUrl.trim() !== "") {
-          coverImg.src = data.coverUrl.trim();
-          coverImg.onload = () => {
-            coverImg.style.display = "block";
-            vinyl.style.display = "none";
-          };
+          const num = track.number || String(idx + 1).padStart(2, "0");
+          const cleanName = track.title.replace(/^Faixa\s*\d+\s*[—-]\s*/i, "");
+
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-display text-[11px] font-bold shrink-0 ${isPlayingThis ? "text-slate-950" : "text-cyan-300"}">
+                ${num}
+              </span>
+              <span class="text-xs font-semibold truncate">
+                ${cleanName}
+              </span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-display text-[10px] ${isPlayingThis ? "text-slate-900 font-bold" : "text-sky-300/60"}">
+                5s
+              </span>
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                isPlayingThis
+                  ? "bg-slate-950 text-cyan-300"
+                  : "bg-sky-500/20 text-cyan-300 border border-sky-400/30"
+              }">
+                ${isPlayingThis ? "❚❚" : "▶"}
+              </span>
+            </div>
+          `;
+
+          row.addEventListener("click", () => {
+            if (isPlayingThis) {
+              stopAudioPreview();
+              return;
+            }
+            state.selectedTrackIndex = idx;
+            startTrackPreview(idx);
+          });
+
+          tracksVerticalList.appendChild(row);
+        });
+      }
+
+      // Interrompe a reproducao atual e zera o contador de 5 segundos
+      function stopAudioPreview() {
+        state.isPlayingPreview = false;
+
+        if (previewRafId) {
+          cancelAnimationFrame(previewRafId);
+          previewRafId = null;
+        }
+
+        try {
+          audioEl.pause();
+        } catch (_) {}
+
+        if (synthMasterGain && audioCtx) {
+          try {
+            const now = audioCtx.currentTime;
+            synthMasterGain.gain.cancelScheduledValues(now);
+            synthMasterGain.gain.setValueAtTime(synthMasterGain.gain.value, now);
+            synthMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+          } catch (_) {}
+        }
+
+        setTimeout(() => {
+          try {
+            if (synthOsc1) { synthOsc1.stop(); synthOsc1.disconnect(); synthOsc1 = null; }
+            if (synthOsc2) { synthOsc2.stop(); synthOsc2.disconnect(); synthOsc2 = null; }
+          } catch (_) {}
+        }, 100);
+
+        const dur = Number(state.previewDurationSeconds) || 5.0;
+        previewTimerBar.style.width = "0%";
+        previewTimerReadout.textContent = `0.0s / ${dur.toFixed(1)}s`;
+        renderVerticalTracks();
+      }
+
+      // Gera um som ambiente curto de 5s caso nao haja URL de audio configurada
+      function startSynthFallback(trackIndex) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const notes = [146.83, 174.61, 196.00, 220.00, 261.63, 293.66, 329.63, 392.00];
+          const freq1 = notes[trackIndex % notes.length];
+          const freq2 = freq1 * 1.5;
+          const dur = Number(state.previewDurationSeconds) || 5.0;
+          const now = audioCtx.currentTime;
+
+          synthMasterGain = audioCtx.createGain();
+          synthMasterGain.gain.setValueAtTime(0.001, now);
+          synthMasterGain.gain.linearRampToValueAtTime(0.07, now + 0.3);
+          synthMasterGain.gain.setValueAtTime(0.07, now + Math.max(0.4, dur - 0.55));
+          synthMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          synthOsc1 = audioCtx.createOscillator();
+          synthOsc1.type = "sine";
+          synthOsc1.frequency.setValueAtTime(freq1, now);
+
+          synthOsc2 = audioCtx.createOscillator();
+          synthOsc2.type = "triangle";
+          synthOsc2.frequency.setValueAtTime(freq2, now);
+
+          synthOsc1.connect(synthMasterGain);
+          synthOsc2.connect(synthMasterGain);
+          synthMasterGain.connect(audioCtx.destination);
+
+          synthOsc1.start(now);
+          synthOsc2.start(now);
+          synthOsc1.stop(now + dur + 0.05);
+          synthOsc2.stop(now + dur + 0.05);
+        } catch (_) {}
+      }
+
+      // Inicia a previa de 5 segundos da faixa selecionada
+      function startTrackPreview(trackIndex) {
+        stopAudioPreview();
+
+        const track = state.tracks[trackIndex];
+        if (!track) return;
+
+        state.selectedTrackIndex = trackIndex;
+        state.isPlayingPreview = true;
+        previewStartTime = performance.now();
+
+        renderVerticalTracks();
+
+        const dur = Number(state.previewDurationSeconds) || 5.0;
+        const resolvedUrl = (track.previewUrl || track.audioUrl || "").trim();
+        const hasUrl = resolvedUrl !== "";
+
+        if (hasUrl) {
+          audioEl.src = resolvedUrl;
+          audioEl.currentTime = Number(track.startAt) || 0;
+          audioEl.volume = 1;
+          audioEl.play().catch(() => {
+            startSynthFallback(trackIndex);
+          });
         } else {
-          coverImg.style.display = "none";
-          vinyl.style.display = "flex";
+          startSynthFallback(trackIndex);
         }
 
-        const parsedTarget = Date.parse(data.targetDate);
-        if (!Number.isNaN(parsedTarget)) {
-          targetTimestamp = parsedTarget;
-          startTimestamp = Date.now();
-          updateCountdown();
-          clearInterval(timerInterval);
-          timerInterval = setInterval(updateCountdown, 1000);
+        function tick(nowMs) {
+          if (!state.isPlayingPreview) return;
+
+          const elapsed = (nowMs - previewStartTime) / 1000;
+          if (elapsed >= dur) {
+            stopAudioPreview();
+            return;
+          }
+
+          if (hasUrl && !audioEl.paused) {
+            const rem = dur - elapsed;
+            audioEl.volume = rem < 0.5 ? Math.max(0, rem / 0.5) : 1;
+          }
+
+          const pct = Math.min(100, (elapsed / dur) * 100);
+          previewTimerBar.style.width = `${pct.toFixed(1)}%`;
+          previewTimerReadout.textContent = `${elapsed.toFixed(1)}s / ${dur.toFixed(1)}s`;
+
+          previewRafId = requestAnimationFrame(tick);
         }
-      } catch (err) {
-        console.error(err);
-        document.getElementById("albumTitle").textContent = "Erro ao carregar status.json";
+
+        previewRafId = requestAnimationFrame(tick);
       }
-    }
 
-    init();
+      // Abre ou fecha o cartao separado de previas ao clicar na seta '>'
+      btnTogglePreviews.addEventListener("click", () => {
+        state.isDrawerOpen = !state.isDrawerOpen;
+        if (state.isDrawerOpen) {
+          previewDrawerPanel.classList.add("is-open");
+          arrowIcon.style.transform = "rotate(180deg)";
+        } else {
+          stopAudioPreview();
+          previewDrawerPanel.classList.remove("is-open");
+          arrowIcon.style.transform = "rotate(0deg)";
+        }
+      });
+
+      btnStopPreview.addEventListener("click", stopAudioPreview);
+
+      // Transicao da animacao REVEAL para o hub principal
+      function transitionToHub() {
+        if (revealTimeoutId) {
+          clearTimeout(revealTimeoutId);
+          revealTimeoutId = null;
+        }
+        stageReveal.classList.add("hidden");
+        stageHub.classList.remove("hidden");
+        stageHub.classList.add("flex");
+        renderUI();
+      }
+
+      btnReveal.addEventListener("click", () => {
+        revealPrompt.classList.add("hidden");
+        revealAnimBox.classList.remove("hidden");
+        revealAnimBox.classList.add("flex");
+
+        revealCoverFrame.classList.remove("animate-cover-appear");
+        revealSingularSlide.classList.remove("animate-slide-right-emerge");
+        void revealCoverFrame.offsetWidth;
+        void revealSingularSlide.offsetWidth;
+
+        revealCoverFrame.classList.add("animate-cover-appear");
+        revealSingularSlide.classList.add("animate-slide-right-emerge");
+
+        revealTimeoutId = setTimeout(() => {
+          transitionToHub();
+        }, 2150);
+      });
+
+      // Carrega os dados do arquivo status.json
+      async function loadStatusJson() {
+        if (window.location.protocol === "file:") {
+          renderUI();
+          return;
+        }
+        try {
+          const response = await fetch(`status.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!response.ok) {
+            renderUI();
+            return;
+          }
+          const data = await response.json();
+
+          if (data.artist) state.artist = String(data.artist);
+          if (data.album) state.album = String(data.album);
+          if (data.stage) state.stage = String(data.stage);
+          if (typeof data.progress === "number") state.progress = data.progress;
+          if (typeof data.coverUrl === "string") state.coverUrl = data.coverUrl;
+          if (typeof data.previewDurationSeconds === "number") {
+            state.previewDurationSeconds = data.previewDurationSeconds;
+          }
+          if (Array.isArray(data.tracks) && data.tracks.length > 0) {
+            state.tracks = data.tracks.slice(0, 8).map((t, i) => ({
+              number: t.number || String(i + 1).padStart(2, "0"),
+              title: t.title || `Faixa ${String(i + 1).padStart(2, "0")}`,
+              previewUrl: t.previewUrl || t.audioUrl || "",
+              audioUrl: t.audioUrl || t.previewUrl || "",
+              startAt: Number(t.startAt) || 0
+            }));
+          }
+        } catch (_) {
+          // Mantem os valores padrao em caso de falha de rede
+        }
+        renderUI();
+      }
+
+      // Particulas sutis no fundo
+      const canvas = document.getElementById("ambient-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      class Particle {
+        constructor() {
+          this.reset(true);
+        }
+        reset(initial = false) {
+          this.x = Math.random() * canvas.width;
+          this.y = initial ? Math.random() * canvas.height : canvas.height + 12;
+          this.r = Math.random() * 1.8 + 0.6;
+          this.vx = (Math.random() - 0.5) * 0.25;
+          this.vy = -(Math.random() * 0.35 + 0.12);
+          this.alpha = Math.random() * 0.45 + 0.12;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.y < -12 || this.x < -12 || this.x > canvas.width + 12) {
+            this.reset(false);
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(56, 189, 248, ${this.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      const count = Math.min(36, Math.floor(window.innerWidth / 36));
+      for (let i = 0; i < count; i++) particles.push(new Particle());
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.update();
+          p.draw();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      loadStatusJson();
+    });
   </script>
 </body>
 </html>
