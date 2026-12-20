@@ -1,7 +1,35 @@
 {
-  "album": "ALBUM REVEAL",
   "artist": "LYNK1D",
-  "stage": "Contagem Regressiva",
-  "coverUrl": "https://i.imgur.com/2pxia4O.jpeg",
-  "targetDate": "2026-12-20T18:00:00-03:00"
+  "album": "SINGULAR",
+  "stage": "Composição & Demos",
+  "progress": 50,
+  "coverUrl": "https://i.imgur.com/8lqrTiD.png",
+"revealVideoUrl": "https://www.image2url.com/r2/default/videos/1797540084777-85a6db5e-e91b-4413-be16-6a172764c683.mp4",
+  "previewDurationSeconds": 5.0,
+  "tracks": [
+    {
+      "number": "01",
+      "title": "My Moon",
+      "previewUrl": "https://www.image2url.com/r2/default/audio/1797404331308-e87bafa1-5b1c-4c29-9c3d-65419597db4e.mp3",
+      "startAt": 0
+    },
+    {
+      "number": "02",
+      "title": "Parties",
+      "previewUrl": "https://www.image2url.com/r2/default/audio/1797405533277-d74a2743-d507-4255-9b39-e4872bdcb5a6.mp3",
+      "startAt": 0
+    },
+    {
+      "number": "05",
+      "title": "Harsh",
+      "previewUrl": "https://www.image2url.com/r2/default/audio/1797405559915-650b71e7-e534-4a44-892d-ec084005251e.mp3",
+      "startAt": 0
+    },
+    {
+      "number": "06",
+      "title": "Over Us",
+      "previewUrl": "https://www.image2url.com/r2/default/audio/1797405585783-1521d0d7-d1e0-41f3-851c-39276ab08647.mp3",
+      "startAt": 0
+    }
+  ]
 }
